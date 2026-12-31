@@ -100,7 +100,38 @@ export async function handleEnquiry(request: Request) {
       return json(500, { ok: false, error: `Something went wrong sending your enquiry. Please try again or email ${site.contact.email}.` });
     }
   }
+  await confirm(data, meta.data.submissionId);
   return json(201, { ok: true });
+}
+
+const serviceNames = (slugs: string[]) => slugs.map((s) => services.find((x) => x.slug === s)?.name ?? s);
+
+/** "A", "A and B", "A, B and C" */
+const listOf = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+
+/**
+ * Sends the visitor a "we've received your enquiry" email from the Resend template whose ID is in
+ * ENQUIRY_CONFIRM_TEMPLATE_ID (copy is edited in Resend, not here). Never fails the request.
+ * Deliberately carries only the first name and chosen services, never the visitor's free text,
+ * so the form can't be used to send arbitrary content to someone else's address.
+ */
+async function confirm(d: Enquiry, submissionId: string) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const templateId = process.env.ENQUIRY_CONFIRM_TEMPLATE_ID;
+  if (!apiKey || !templateId) return;
+
+  const firstName = d.name.split(/\s+/)[0].replace(/[<>&"]/g, "").slice(0, 40);
+  const { data, error } = await new Resend(apiKey).emails
+    .send(
+      {
+        to: d.email,
+        template: { id: templateId, variables: { VISITOR_NAME: firstName || "there", SERVICES: listOf(serviceNames(d.services)) } },
+      },
+      { idempotencyKey: `enquiry-confirm/${submissionId}` },
+    )
+    .catch((e: unknown) => ({ data: null, error: { name: "network_error", message: String(e) } }));
+  if (error) console.error("[enquiry] confirmation failed", error.name, error.message);
+  else console.log("[enquiry] confirmation sent", data?.id);
 }
 
 /** Emails the enquiry to the team. Returns false if Resend rejected it. */
@@ -110,7 +141,7 @@ async function notify(d: Enquiry, submissionId: string): Promise<boolean> {
   const from = process.env.ENQUIRY_FROM_EMAIL;
   if (!apiKey || !to || !from) return false;
 
-  const names = d.services.map((s) => services.find((x) => x.slug === s)?.name ?? s).join(", ");
+  const names = serviceNames(d.services).join(", ");
   const rows: [string, string][] = [
     ["Name", d.name],
     ["Email", d.email],
