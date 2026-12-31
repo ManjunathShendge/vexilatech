@@ -94,7 +94,7 @@ export function Footer() {
       {/* Oversized background wordmark */}
       <p
         aria-hidden
-        className="pointer-events-none -mt-6 select-none text-center font-display text-[21vw] leading-[0.8] font-medium tracking-[-0.07em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.07)] bg-gradient-to-b from-white/[0.06] to-transparent bg-clip-text"
+        className="pointer-events-none -mt-6 select-none text-center font-display text-[21vw] leading-[0.8] font-medium tracking-[-0.07em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.07)] wordmark-shine"
       >
         {site.shortName.toLowerCase()}
       </p>
