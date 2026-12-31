@@ -16,6 +16,10 @@
     { "pattern": "vexilatech.com", "custom_domain": true },
     { "pattern": "www.vexilatech.com", "custom_domain": true }
   ],
+  // Daily Supabase keep-alive (scheduled handler in src/worker.ts), 03:00 UTC = 8:30 a.m. IST.
+  "triggers": {
+    "crons": ["0 3 * * *"]
+  },
   "observability": {
     "enabled": true
   }
