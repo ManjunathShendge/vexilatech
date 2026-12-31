@@ -17,6 +17,10 @@
   "images": {
     "binding": "IMAGES"
   },
+  "routes": [
+    { "pattern": "vexilatech.com", "custom_domain": true },
+    { "pattern": "www.vexilatech.com", "custom_domain": true }
+  ],
   "observability": {
     "enabled": true
   }
