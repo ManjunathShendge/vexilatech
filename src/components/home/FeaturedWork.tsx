@@ -24,7 +24,7 @@ export function FeaturedWork() {
           <SectionHeading id="work-title" eyebrow="Selected Work" title={"Real products.\nReal engineering."} italic="Real engineering." />
           <div className="flex flex-col items-start gap-4 lg:max-w-sm lg:pb-3">
             <p className="text-text-2">
-              Twelve projects, labelled honestly — client work, personal products and an academic project — with real screenshots wherever
+              Thirteen projects, labelled honestly — client work, personal products and an academic project — with real screenshots wherever
               they exist.
             </p>
             <Button href="/work" variant="secondary">

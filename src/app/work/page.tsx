@@ -33,7 +33,7 @@ export default function WorkPage() {
         eyebrow="Our Work"
         title={"Shipped work,\nlabelled honestly."}
         italic="labelled honestly."
-        lede="Twelve projects, each labelled for what it is — client work, personal product, website build, tool or academic project. Real screenshots where they exist; abstract visuals where they don't."
+        lede="Thirteen projects, each labelled for what it is — client work, personal product, website build, tool or academic project. Real screenshots where they exist; abstract visuals where they don't."
         aside={<ScreenshotStack projects={[projects[0], projects[1], projects[2]]} />}
       />
       <section className="pb-24 sm:pb-32">

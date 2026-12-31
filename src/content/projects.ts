@@ -320,8 +320,86 @@ export const projects: Project[] = [
     services: ["website-development", "social-media-marketing", "seo"],
   },
   {
-    slug: "tripnexus",
+    slug: "matthew-freeman-music",
     number: "05",
+    name: "Matthew Freeman Music",
+    tagline: "Booking website for a South Alabama acoustic musician",
+    industry: "Music & Entertainment",
+    classification: "Client work",
+    liveNote: "Live — taking venue and private event bookings",
+    filters: ["websites"],
+    summary:
+      "Website for Matthew Freeman, a solo acoustic country, bluegrass and Southern rock artist in South Alabama: a full-screen live hero, a filterable library of live performance videos with a page for each song, booking packages with prices, a detailed enquiry form, tour dates, a printable electronic press kit and WhatsApp contact — built with Next.js.",
+    stack: ["Next.js", "React", "TypeScript", "Netlify"],
+    live: { href: "https://matthewfreemanmusic.netlify.app/", label: "matthewfreemanmusic.netlify.app" },
+    images: [
+      { src: "/projects/matthewfreeman-1.jpg", alt: "Matthew Freeman Music homepage with a full-screen live performance hero", caption: "Homepage — live performance hero with Watch Live and Book Matthew" },
+      { src: "/projects/matthewfreeman-2.jpg", alt: "Live performance video library filtered by genre", caption: "Video library — live sessions filterable by genre" },
+      { src: "/projects/matthewfreeman-3.jpg", alt: "Booking packages with prices beside the event enquiry form", caption: "Booking — four priced packages and the event enquiry form" },
+    ],
+    highlights: [
+      "Full-screen live hero, a 'now showing' performance ticker and clear Watch Live and Book Matthew calls to action on every page.",
+      "Live performance video library filterable by genre (country, Southern rock, '90s alternative, Americana, blues rock), with a dedicated page for each song.",
+      "Booking page with four priced packages, travel and production details, an event enquiry form, FAQs, a printable press kit and WhatsApp contact.",
+    ],
+    caseStudy: {
+      challenge:
+        "A working acoustic musician needed one place to send venues, bars and people planning private events: somewhere that shows what a live set actually sounds like, answers the practical questions (price, length, travel, sound system) and turns interest into a booking enquiry with every detail needed to quote.",
+      solution:
+        "We built a Next.js site around live video and booking. The homepage opens on a full-screen performance and a selection of live sessions; a video library groups every performance by genre with its own page; the booking page sets out four packages with price ranges next to a structured enquiry form; and a print-ready electronic press kit gives promoters the bio, genres, travel radius and press photos in one place.",
+      design:
+        "Black-and-white live photography, oversized wide display type and a restrained warm accent keep the focus on the performances. A light/dark toggle, a floating WhatsApp button and a sticky Book Matthew button make getting in touch easy from anywhere on the site.",
+      architecture: [
+        { label: "Next.js site", detail: "Home, Music, Videos, Tour, About, Merch, Booking, Contact" },
+        { label: "Video library", detail: "Genre filters and a page per performance" },
+        { label: "Booking", detail: "Priced packages, enquiry form and FAQs" },
+        { label: "Press kit", detail: "Bio, genres, travel radius, press photos; print or save as PDF" },
+      ],
+      features: [
+        "Full-screen live performance hero",
+        "Genre-filtered video library with song pages",
+        "Four priced booking packages",
+        "Event enquiry form with package preselect",
+        "Printable electronic press kit",
+        "Tour dates, merch, WhatsApp and socials",
+      ],
+      featureGroups: [
+        {
+          title: "Music and video",
+          items: [
+            "Full-screen live performance hero with a 'now showing' ticker for the featured session",
+            "Selected live sessions on the homepage with song, original artist, genre and duration",
+            "Video library filterable by country, Southern rock, '90s alternative, Americana and blues rock",
+            "A dedicated page for each performance with performer, style, a Book Matthew button, sharing and related videos",
+          ],
+        },
+        {
+          title: "Booking and enquiries",
+          items: [
+            "Four packages with price ranges: Acoustic Feature, Standard Venue Show, Extended Venue Show and Private Event",
+            "Package links that open the enquiry form with that package already selected",
+            "Enquiry form covering event type, date, venue, city, audience size, set length, package, budget and requirements, with spam protection",
+            "Travel and production details (own PA, opening sets, 150-mile radius, selected dates up to 250 miles) and a booking FAQ",
+            "Direct email, phone and a floating WhatsApp button with a prefilled message",
+          ],
+        },
+        {
+          title: "Press, tour and site",
+          items: [
+            "Electronic press kit with short and extended bio, genres, format, travel radius, press photos and videos — print or save as PDF",
+            "Tour page for public dates, with a request-a-performance fallback when no dates are listed",
+            "Merch page ready for launch, About and Contact pages, Instagram and TikTok links",
+            "Light/dark theme toggle, privacy policy and terms",
+          ],
+        },
+      ],
+      outcomes: ["Live and used to take booking enquiries from venues and private events across South Alabama."],
+    },
+    services: ["website-development", "seo"],
+  },
+  {
+    slug: "tripnexus",
+    number: "06",
     name: "TripNexus",
     tagline: "B2B travel and multi-vendor discovery platform",
     industry: "Travel & Hospitality",
@@ -367,7 +445,7 @@ export const projects: Project[] = [
   },
   {
     slug: "attendance-management-system",
-    number: "06",
+    number: "07",
     name: "Attendance Management System",
     tagline: "Cloud attendance tracking for a college",
     industry: "Education",
@@ -385,7 +463,7 @@ export const projects: Project[] = [
   },
   {
     slug: "syniaa",
-    number: "07",
+    number: "08",
     name: "Syniaa",
     tagline: "Marketing website for a B2B data platform",
     industry: "B2B Data",
@@ -401,7 +479,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nxdigi",
-    number: "08",
+    number: "09",
     name: "NXDigi",
     tagline: "Digital agency website with enquiry flow",
     industry: "Professional Services",
@@ -417,7 +495,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dps-floral-flowers",
-    number: "09",
+    number: "10",
     name: "DPS Floral Flowers",
     tagline: "Florist portfolio with a filterable gallery",
     industry: "Retail",
@@ -433,7 +511,7 @@ export const projects: Project[] = [
   },
   {
     slug: "custom-json-builder",
-    number: "10",
+    number: "11",
     name: "Custom JSON Builder",
     tagline: "Visual JSON schema builder",
     industry: "Developer Tools",
@@ -449,7 +527,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gym-class-booking",
-    number: "11",
+    number: "12",
     name: "Gym Class Booking",
     tagline: "Membership and class scheduling platform",
     industry: "Fitness & Wellness",
@@ -465,7 +543,7 @@ export const projects: Project[] = [
   },
   {
     slug: "task-manager",
-    number: "12",
+    number: "13",
     name: "Task Manager",
     tagline: "Task tracker with sessions, priorities and search",
     industry: "Productivity",
