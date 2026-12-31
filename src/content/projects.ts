@@ -403,8 +403,87 @@ export const projects: Project[] = [
     services: ["website-development", "seo"],
   },
   {
-    slug: "tripnexus",
+    slug: "makemeprepare",
     number: "06",
+    name: "MakeMePrepare",
+    tagline: "Mock test platform for UPSC, SSC, Banking and Railways exams",
+    industry: "Education & EdTech",
+    classification: "Client work",
+    clientLocation: "India",
+    liveNote: "Live on the web — mobile app and examiner portal coming next",
+    filters: ["web-apps", "saas"],
+    summary:
+      "A mock test platform for Indian government exam aspirants: timed tests on the official exam patterns for UPSC Civil Services, SSC CGL, IBPS PO and RRB NTPC, an exam-style test interface with section timers and a five-state question palette, scores, ranks and percentiles, a mistake notebook, free and paid tests from multiple examiners, and one account across web and mobile — built with Next.js.",
+    stack: ["Next.js", "React", "TypeScript", "Vercel"],
+    live: { href: "https://makemeprepare-l.vercel.app/", label: "makemeprepare-l.vercel.app" },
+    images: [
+      { src: "/projects/makemeprepare-1.jpg", alt: "MakeMePrepare homepage: practise like it's exam day", caption: "Homepage — reviewed mock tests with a free first test" },
+      { src: "/projects/makemeprepare-2.jpg", alt: "SSC CGL exam page listing free and paid mock tests", caption: "Exam page — tests by type, price, language and examiner" },
+      { src: "/projects/makemeprepare-3.jpg", alt: "Exam interface, rankings, mistake notebook and score trend features", caption: "Exam-style interface, rankings, mistake notebook and score trend" },
+    ],
+    highlights: [
+      "Mock tests on the official patterns for UPSC Civil Services Prelims, SSC CGL Tier 1, IBPS PO Prelims and RRB NTPC CBT 1, with real marking schemes, negative marking and English/Hindi versions.",
+      "An exam-day interface: section timers, a five-state question palette, mark for review, zoom and a language toggle, with answers saved on the device first so a dropped connection loses nothing.",
+      "Score, rank and percentile after every test, comparison with the topper, worked solutions, a mistake notebook and a score trend against last year's cutoff — on one account across web and mobile.",
+    ],
+    caseStudy: {
+      challenge:
+        "Aspirants for UPSC, SSC, Banking and Railways exams practise on mock tests that often recycle questions and ship with wrong answer keys. The client wanted a platform that sources original tests from many examiners, has every test reviewed before it goes live, and gives students a practice experience close enough to the real computer-based test that exam day feels familiar.",
+      solution:
+        "We built a Next.js platform around three groups of users. Students pick their target exams, take free or paid timed mocks on the official pattern, and get scores, percentiles and a mistake notebook that follow them across web and mobile. Examiners publish tests that a subject reviewer approves before release. Each exam has its own page with its pattern, syllabus, key dates, last cutoff and test catalogue filtered by full mocks, sectionals and previous-year papers.",
+      design:
+        "A calm blue palette, rounded cards and clear numbers keep the focus on practice and progress. Marketing pages explain the product with real interface previews — the dashboard, the question palette, the score trend — so students see exactly what they are signing up for.",
+      architecture: [
+        { label: "Next.js platform", detail: "Marketing site, exam pages, student dashboard, sign-in" },
+        { label: "Test engine", detail: "Timed sections, question palette, offline-first answer saving" },
+        { label: "Results", detail: "Score, rank, percentile, solutions, mistake notebook, cutoff trend" },
+        { label: "Marketplace", detail: "Free and paid tests from multiple examiners, reviewed before release" },
+      ],
+      features: [
+        "Mocks on official exam patterns",
+        "Exam-style test interface",
+        "Score, rank and percentile",
+        "Mistake notebook and score trend",
+        "Exam pages with pattern and cutoffs",
+        "Google and email sign-in",
+      ],
+      featureGroups: [
+        {
+          title: "Students",
+          items: [
+            "Choose target exams, language and preparation stage, with a free first test ready straight away",
+            "Timed mocks with section timers, a five-state question palette (answered, not answered, marked for review, not visited), zoom and an English/Hindi toggle",
+            "Answers saved on the device first and synced when the connection returns, so an attempt can resume exactly where it stopped",
+            "Results with score, rank, percentile, a section-wise breakdown, comparison with the topper and worked solutions",
+            "Dashboard with tests taken, average score, best percentile, questions practised, section accuracy and a score trend against last year's cutoff",
+            "Mistake notebook, bookmarks and purchases, synced across web and mobile on up to two devices per account",
+          ],
+        },
+        {
+          title: "Exams and tests",
+          items: [
+            "Exam pages for UPSC Civil Services, SSC CGL, IBPS PO and RRB NTPC with the official pattern, marking scheme, syllabus, key dates and last cutoff",
+            "Test catalogue filtered by free tests, full mocks, sectionals and previous-year papers, with price, length, language and examiner",
+            "Negative marking applied the way each real paper does",
+          ],
+        },
+        {
+          title: "Examiners and platform",
+          items: [
+            "Examiner programme: publish mock tests, with review, delivery, payments and payouts handled by the platform (portal launching next)",
+            "Every test approved by a subject reviewer before it goes live",
+            "Google and email sign-in, privacy, terms and refund policies",
+            "Android and iPhone apps with the same tests and results as the web (coming soon)",
+          ],
+        },
+      ],
+      outcomes: ["Live on the web with reviewed mock tests for SSC, Banking and Railways exams, and UPSC as the main focus."],
+    },
+    services: ["web-application-development", "saas-development", "website-development"],
+  },
+  {
+    slug: "tripnexus",
+    number: "07",
     name: "TripNexus",
     tagline: "B2B travel and multi-vendor discovery platform",
     industry: "Travel & Hospitality",
@@ -450,7 +529,7 @@ export const projects: Project[] = [
   },
   {
     slug: "attendance-management-system",
-    number: "07",
+    number: "08",
     name: "Attendance Management System",
     tagline: "Cloud attendance tracking for a college",
     industry: "Education",
@@ -468,7 +547,7 @@ export const projects: Project[] = [
   },
   {
     slug: "syniaa",
-    number: "08",
+    number: "09",
     name: "Syniaa",
     tagline: "Marketing website for a B2B data platform",
     industry: "B2B Data",
@@ -484,7 +563,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nxdigi",
-    number: "09",
+    number: "10",
     name: "NXDigi",
     tagline: "Digital agency website with enquiry flow",
     industry: "Professional Services",
@@ -500,7 +579,7 @@ export const projects: Project[] = [
   },
   {
     slug: "dps-floral-flowers",
-    number: "10",
+    number: "11",
     name: "DPS Floral Flowers",
     tagline: "Florist portfolio with a filterable gallery",
     industry: "Retail",
@@ -516,7 +595,7 @@ export const projects: Project[] = [
   },
   {
     slug: "custom-json-builder",
-    number: "11",
+    number: "12",
     name: "Custom JSON Builder",
     tagline: "Visual JSON schema builder",
     industry: "Developer Tools",
@@ -532,7 +611,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gym-class-booking",
-    number: "12",
+    number: "13",
     name: "Gym Class Booking",
     tagline: "Membership and class scheduling platform",
     industry: "Fitness & Wellness",
@@ -548,7 +627,7 @@ export const projects: Project[] = [
   },
   {
     slug: "task-manager",
-    number: "13",
+    number: "14",
     name: "Task Manager",
     tagline: "Task tracker with sessions, priorities and search",
     industry: "Productivity",
