@@ -12,6 +12,7 @@ export const projects: Project[] = [
     tagline: "Real estate marketplace for India and the UAE on Next.js and Supabase",
     industry: "Real Estate",
     classification: "Client work",
+    clientLocation: "India and the UAE",
     liveNote: "Live — used daily by buyers, agents, owners and admins",
     filters: ["web-apps", "business", "saas"],
     summary:
@@ -113,6 +114,7 @@ export const projects: Project[] = [
     tagline: "E-commerce platform, admin and mobile app for a cold-pressed oils brand",
     industry: "E-commerce",
     classification: "Client work",
+    clientLocation: "Delhi, India",
     liveNote: "Live — taking orders from customers across Delhi NCR",
     filters: ["websites", "web-apps", "business"],
     summary:
@@ -230,6 +232,7 @@ export const projects: Project[] = [
     tagline: "Private practice website for a London consultant surgeon",
     industry: "Healthcare",
     classification: "Client work",
+    clientLocation: "London, UK",
     liveNote: "Live — taking private appointment enquiries",
     filters: ["websites"],
     summary:
@@ -278,6 +281,7 @@ export const projects: Project[] = [
     tagline: "Community website for NRIs returning to India",
     industry: "Community & Membership",
     classification: "Client work",
+    clientLocation: "India",
     liveNote: "Live — accepting membership applications",
     filters: ["websites"],
     summary:
@@ -326,6 +330,7 @@ export const projects: Project[] = [
     tagline: "Booking website for a South Alabama acoustic musician",
     industry: "Music & Entertainment",
     classification: "Client work",
+    clientLocation: "Alabama, USA",
     liveNote: "Live — taking venue and private event bookings",
     filters: ["websites"],
     summary:

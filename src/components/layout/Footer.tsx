@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { companyNav, legalNav, site } from "@/config/site";
+import { companyNav, legalNav, locationNav, site } from "@/config/site";
 import { categories } from "@/content/categories";
 import { servicesByCategory } from "@/content/services";
 import { projects } from "@/content/projects";
@@ -59,6 +59,11 @@ export function Footer() {
             ))}
             <FooterCol title="Company">
               {companyNav.map((l) => (
+                <FooterLink key={l.href} href={l.href}>
+                  {l.label}
+                </FooterLink>
+              ))}
+              {locationNav.map((l) => (
                 <FooterLink key={l.href} href={l.href}>
                   {l.label}
                 </FooterLink>

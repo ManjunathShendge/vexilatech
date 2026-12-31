@@ -19,6 +19,24 @@ export type PreviewKind =
 
 export type FAQ = { q: string; a: string };
 
+export type Location = {
+  slug: string;
+  /** Short market name used in headings, e.g. "US" or "European". */
+  market: string;
+  name: string;
+  seo: { title: string; description: string };
+  hero: { eyebrow: string; title: string; italic: string; lede: string };
+  /** Working-day comparison for the hero illustration. Hours are local 24h clock. */
+  zones: { label: string; city: string; utcOffset: number; start: number; end: number; self?: boolean }[];
+  overlapNote: string;
+  working: { title: string; body: string }[];
+  compliance: { eyebrow: string; title: string; italic: string; lede: string; items: { title: string; body: string }[] };
+  services: string[];
+  regionProjects: string[];
+  moreProjects: string[];
+  faqs: FAQ[];
+};
+
 export type Service = {
   slug: string;
   number: string; // "01".."14"
@@ -77,6 +95,8 @@ export type Project = {
   stack: string[];
   live?: { href: string; label: string };
   repo?: { href: string; label: string };
+  /** Where the client is based, e.g. "London, UK". Client work only. */
+  clientLocation?: string;
   /** Shown beside the classification, e.g. "Live · in daily use by agents and buyers". */
   liveNote?: string;
   /** Real screenshots from the shipped product. Empty = render a labelled concept visual. */

@@ -14,9 +14,9 @@ export const servicesA: Service[] = [
     summary:
       "Fast, well-structured websites that explain what you do and make it easy for visitors to get in touch.",
     seo: {
-      title: "Website Development Company in Bengaluru, India",
+      title: "Website Development Company for US and European Businesses",
       description:
-        "Website development company building fast, responsive business, corporate and e-commerce sites in Next.js, WordPress, Webflow and Shopify for clients worldwide.",
+        "Website development company building fast, responsive business, corporate and e-commerce sites in Next.js, WordPress, Webflow and Shopify for businesses in the US, UK and Europe.",
     },
     hero: {
       eyebrow: "Website Development",
@@ -182,7 +182,7 @@ export const servicesA: Service[] = [
     summary:
       "Custom web applications — portals, dashboards and platforms — with proper authentication, clean data models and APIs.",
     seo: {
-      title: "Web Application Development Company",
+      title: "Web Application Development Company for US and EU Teams",
       description:
         "Web application development for portals, dashboards, booking platforms and marketplaces — built in React, Next.js, Node and Postgres with secure logins.",
     },
@@ -840,7 +840,7 @@ export const servicesA: Service[] = [
     summary:
       "Bespoke internal tools, portals and automations that replace the spreadsheets and workarounds your team relies on.",
     seo: {
-      title: "Custom Software Development Company",
+      title: "Custom Software Development Company for the US and Europe",
       description:
         "Custom software development company building internal tools, employee portals, approval workflows and legacy modernisation, plus data migration and APIs.",
     },
@@ -1006,7 +1006,7 @@ export const servicesA: Service[] = [
     summary:
       "SaaS products from MVP to multi-tenant platform, with subscriptions, payments, roles and admin tooling built in.",
     seo: {
-      title: "SaaS Development Company for MVPs and Platforms",
+      title: "SaaS Development Company for US and European Startups",
       description:
         "SaaS development company building MVPs and multi-tenant platforms: subscription billing, Razorpay or Stripe, role-based access, admin tools and cloud hosting.",
     },

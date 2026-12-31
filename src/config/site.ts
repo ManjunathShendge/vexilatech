@@ -8,14 +8,14 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vexilatech.com",
   tagline: "Software, AI and digital growth for businesses that want to move faster.",
   description:
-    "Vexila Tech is a founder-led software development and AI automation company in Bengaluru, building websites, custom business software, SaaS products and AI agents for clients worldwide.",
+    "Vexila Tech is a founder-led software development and AI automation company in Bengaluru, building websites, custom business software, SaaS products and AI agents for businesses in the US, UK and Europe.",
   founder: {
     name: "Manjunath P Shendge",
     role: "Founder & Software Engineer",
     portfolio: "https://manjudev.netlify.app/",
   },
   location: { city: "Bengaluru", region: "Karnataka", country: "India", countryCode: "IN" },
-  availability: "Working with clients worldwide",
+  availability: "Working with clients in the US, UK and Europe",
   contact: {
     email: "shendgemanoj878@gmail.com",
     phone: "+91 81809 50332",
@@ -46,6 +46,11 @@ export const companyNav = [
   { label: "Industries", href: "/industries" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
+] as const;
+
+export const locationNav = [
+  { label: "United States", href: "/locations/united-states" },
+  { label: "UK & Europe", href: "/locations/europe" },
 ] as const;
 
 export const legalNav = [

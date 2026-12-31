@@ -596,6 +596,15 @@
     opacity: 0;
   }
 }
+@keyframes tz-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes tz-cursor {
+  from { left: 0; }
+  to { left: 100%; }
+}
+
 @keyframes sweep {
   from {
     left: -6rem;

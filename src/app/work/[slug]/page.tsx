@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { getProject, projects } from "@/content/projects";
 import { getService } from "@/content/services";
-import { pageMeta } from "@/lib/utils";
+import { cn, pageMeta } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Heading";
@@ -36,6 +36,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const facts = [
     ["Industry", p.industry],
     ["Classification", p.liveNote ? `${p.classification} · ${p.liveNote}` : p.classification],
+    ...(p.clientLocation ? [["Client location", p.clientLocation]] : []),
     ...(p.stack.length ? [["Stack", p.stack.join(", ")]] : []),
   ];
 
@@ -79,7 +80,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       <section className="pb-16 pt-2">
         <div className="container-x">
-          <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
+          <dl className={cn("grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2", facts.length > 3 ? "lg:grid-cols-4" : "lg:grid-cols-3")}>
             {facts.map(([k, v]) => (
               <div key={k} className="bg-bg px-5 py-4">
                 <dt className="eyebrow">{k}</dt>

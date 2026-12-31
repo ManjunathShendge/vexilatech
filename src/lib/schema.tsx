@@ -31,7 +31,7 @@ export const organizationSchema = (): Schema => ({
     addressRegion: site.location.region,
     addressCountry: site.location.countryCode,
   },
-  areaServed: "Worldwide",
+  areaServed: areaServed(),
   sameAs: site.social.map((s) => s.href),
 });
 
@@ -55,7 +55,15 @@ export const breadcrumbSchema = (items: { name: string; href: string }[]): Schem
   })),
 });
 
-export const serviceSchema = (s: { name: string; description: string; href: string; category: string }): Schema => ({
+/** Target markets first, then the home market. */
+const areaServed = () => [
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "Place", name: "Europe" },
+  { "@type": "Country", name: "India" },
+];
+
+export const serviceSchema = (s: { name: string; description: string; href: string; category: string; areaServed?: string }): Schema => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name: s.name,
@@ -63,7 +71,7 @@ export const serviceSchema = (s: { name: string; description: string; href: stri
   serviceType: s.category,
   url: abs(s.href),
   provider: { "@id": abs("/#organization") },
-  areaServed: "Worldwide",
+  areaServed: s.areaServed ? { "@type": "Place", name: s.areaServed } : areaServed(),
 });
 
 export const faqSchema = (faqs: FAQ[]): Schema => ({

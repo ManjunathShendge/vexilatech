@@ -476,7 +476,7 @@ export const servicesB: Service[] = [
     summary:
       "AI agents that plan and carry out multi-step work, such as following up leads or booking appointments, across your business applications.",
     seo: {
-      title: "AI Agent Development Company for Business",
+      title: "AI Agent Development Company for US and European Businesses",
       description:
         "An AI agent development company and AI automation agency building agents for sales, support, bookings and follow-ups, with human-in-the-loop approvals.",
     },
