@@ -400,7 +400,7 @@ def migrate_listings(source, target, start_after=0):
       { type: "h3", text: "3. Use structured data" },
       {
         type: "p",
-        text: "Structured data is code on your pages, usually in a format called JSON-LD using the Schema.org vocabulary, that labels information explicitly: this is our organisation, this is our address, these are our services, this is a question and its answer. It does not guarantee anything, but it removes guesswork. A minimal example:",
+        text: "Structured data is code on your pages, usually in a format called JSON-LD using the Schema.org vocabulary, that labels information explicitly: this is our organisation, this is our address, these are our services, this is a question and its answer. Google says structured data is not required for its AI features and that no special schema exists for them, so treat it as part of normal SEO: it removes guesswork and keeps you eligible for rich results. A minimal example:",
       },
       {
         type: "code",
@@ -462,6 +462,25 @@ def migrate_listings(source, target, start_after=0):
       {
         type: "p",
         text: "If you want a practical first step, check three things this week: does your homepage say clearly what you do and where, are your business details identical across your main listings, and do your service pages answer the most common customer questions in their first few lines? Fixing those covers a surprising amount of ground.",
+      },
+      { type: "h2", text: "What Google says you can skip" },
+      {
+        type: "p",
+        text: "Google published its own guide to optimising for AI features in Search, and it is refreshingly blunt. From Google's perspective, optimising for AI answers is still SEO. Its systems pick sources from the normal search index, so the same foundations apply. The guide also lists things you do not need to do:",
+      },
+      {
+        type: "ul",
+        items: [
+          "llms.txt files or any other special AI file or markup: Google Search ignores them.",
+          "Chopping pages into small chunks for AI: Google can find the relevant part of a normal page.",
+          "Rewriting content in an AI-friendly style or chasing every long-tail phrasing: the systems understand synonyms and meaning.",
+          "Buying mentions or reviews: inauthentic mentions are treated as spam, not signals.",
+          "Special structured data for AI: none exists. Normal Schema.org markup still helps with rich results.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If a provider pitches you any of the above as a GEO secret, be careful. The work that moves the needle is the unglamorous kind: accurate, consistent facts about your business, pages that answer real questions directly, and content written from experience only you have.",
       },
       {
         type: "p",

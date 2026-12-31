@@ -913,6 +913,10 @@ export const servicesB: Service[] = [
         a: "No. Nobody can guarantee AI citations, recommendations or rankings, because each AI provider decides what to show and changes its systems often. We improve the factors you control and report honestly on how AI tools describe you over time.",
       },
       {
+        q: "Google says GEO is just SEO and warns about GEO services. Why offer it?",
+        a: "Because Google is right, and the name still describes a real need. Google's guide to its AI features says the foundations are unchanged: crawlable pages, accurate information and content that adds something unique. It also says you do not need llms.txt files, special markup or rewritten pages, and we do not sell any of those. What we call GEO is that foundational work plus the parts other providers often skip: checking how AI tools currently describe you, correcting inconsistent business facts across the web, and writing content from first-hand experience that AI summaries have a reason to cite.",
+      },
+      {
         q: "Do I still need SEO if I invest in GEO?",
         a: "Yes. Many AI tools draw on search indexes and well-ranked pages, so strong SEO supports GEO. We usually recommend treating them as one programme with shared foundations.",
       },
@@ -1129,6 +1133,7 @@ export const geoExplainer: {
   paragraphs: [
     "Customers increasingly ask AI tools such as ChatGPT, Gemini or Google's AI answers for advice: which accountant to use, what a service usually involves, how two products compare. Instead of a list of links, they get a written answer that may or may not mention your business.",
     "Generative engine optimisation, or GEO, is the work of making your business easy for those tools to understand and describe correctly. That means clear answers on your website, consistent details across the web, structured information that defines what you do, and content that shows genuine expertise.",
+    "Google's own guidance is worth knowing before you buy any of this. Google says that optimising for its AI features is simply SEO, that it ignores special AI files such as llms.txt, and that there is no need to rewrite or chop up pages for AI. We agree, which is why our GEO work is ordinary, careful SEO with an extra focus on accuracy, consistent business facts and content that only you could have written.",
     "No one controls what an AI tool says, and anyone promising guaranteed AI mentions is overselling. What you can control is how clear, accurate and credible your information is, which improves your chances of being included and described properly.",
   ],
   seoVsGeo: [
