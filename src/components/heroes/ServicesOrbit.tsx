@@ -1,6 +1,6 @@
 import { Bot, Globe, LayoutDashboard, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LogoMark } from "@/components/ui/Logo";
+import Image from "next/image";
 
 /**
  * The 14 services orbiting the four practices. Each ring spins at its own speed;
@@ -38,7 +38,7 @@ export function ServicesOrbit({ className }: { className?: string }) {
       {/* Centre */}
       <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
         <div className="absolute inset-0 -m-6 rounded-full bg-lavender/20 blur-2xl [animation:orbit-glow_5s_ease-in-out_infinite]" />
-        <LogoMark className="relative size-16 max-sm:size-12 drop-shadow-[0_0_24px_rgba(196,181,253,0.5)]" />
+        <Image src="/brand/mark-3d.png" alt="" width={640} height={424} sizes="96px" priority className="relative h-auto w-24 max-sm:w-16 drop-shadow-[0_0_24px_rgba(139,92,246,0.55)]" />
       </div>
 
       {rings.map((ring, ri) => (

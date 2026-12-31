@@ -2,32 +2,23 @@ import Link from "next/link";
 import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 
-/** The mark: a V formed by two converging beams meeting a horizon line. */
+/** The Vexila mark: two slanted beams forming a V. Square viewBox so it sizes like an icon. */
 export function LogoMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden className={cn("size-7", className)} fill="none">
-      <defs>
-        <linearGradient id="vx-a" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fff" />
-          <stop offset="1" stopColor="#c4b5fd" />
-        </linearGradient>
-      </defs>
-      <rect x="0.5" y="0.5" width="31" height="31" rx="9" fill="#0c0c10" stroke="rgba(255,255,255,0.14)" />
-      <path d="M8.5 9 L16 23 L23.5 9" stroke="url(#vx-a)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M12.5 9 L16 15.5" stroke="rgba(255,255,255,0.35)" strokeWidth="1.2" strokeLinecap="round" />
-      <circle cx="16" cy="23" r="1.6" fill="#c4b5fd" />
+    <svg viewBox="-20 -92 484 484" aria-hidden className={cn("size-7", className)}>
+      <g fill="#8D6EFB">
+        <polygon points="0,60 108,265 171,146 123,60" />
+        <polygon points="444,0 268,0 116,282 125,300 215,300 348,55 416,55" />
+      </g>
     </svg>
   );
 }
 
 export function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("group inline-flex min-h-11 items-center gap-2.5", className)} aria-label={`${site.name} home`}>
-      <LogoMark className="transition-transform duration-300 group-hover:rotate-[-6deg]" />
-      <span className="font-display text-[1.05rem] font-medium tracking-[-0.03em] text-text">
-        {site.shortName}
-        <span className="text-muted"> Tech</span>
-      </span>
+    <Link href="/" className={cn("group inline-flex min-h-11 items-center gap-2", className)} aria-label={`${site.name} home`}>
+      <LogoMark className="size-8 transition-transform duration-300 group-hover:-translate-y-0.5" />
+      <span className="font-display text-[1.1rem] font-semibold tracking-[-0.03em] text-text">{site.name}</span>
     </Link>
   );
 }

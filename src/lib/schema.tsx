@@ -20,6 +20,7 @@ export const organizationSchema = (): Schema => ({
   "@id": abs("/#organization"),
   name: site.name,
   url: site.url,
+  logo: abs("/brand/logo.png"),
   description: site.description,
   email: site.contact.email,
   telephone: site.contact.phone,
