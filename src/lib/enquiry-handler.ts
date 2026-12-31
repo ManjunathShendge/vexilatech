@@ -20,7 +20,8 @@ function rateLimited(ip: string) {
 
 const json = (status: number, body: Record<string, unknown>) => Response.json(body, { status });
 
-export async function POST(request: Request) {
+/** Handles a contact-form POST. Served by the Cloudflare Worker in production and by a dev-only route locally. */
+export async function handleEnquiry(request: Request) {
   let raw: unknown;
   try {
     raw = await request.json();

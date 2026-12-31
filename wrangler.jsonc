@@ -1,21 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "main": ".open-next/worker.js",
   "name": "vexilatech",
+  "main": "src/worker.ts",
   "compatibility_date": "2026-12-01",
-  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "vexilatech"
-    }
-  ],
-  "images": {
-    "binding": "IMAGES"
+    "directory": "out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Pages and files are served without running the Worker; only the API does.
+    "run_worker_first": ["/api/*"]
   },
   "routes": [
     { "pattern": "vexilatech.com", "custom_domain": true },

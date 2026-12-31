@@ -37,18 +37,20 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Deploying to Cloudflare
 
-The site runs on Cloudflare Workers through the [OpenNext adapter](https://opennext.js.org/cloudflare). Cloudflare's Next.js support has moved from Pages to Workers, and the contact form's API route needs a server runtime. Config is in `wrangler.jsonc` and `open-next.config.ts`.
+Production builds are a **static export** (`out/`) served from Cloudflare Workers static assets. Pages cost no Worker CPU, which keeps the site within the free plan's limits. A small Worker (`src/worker.ts`) handles only `/api/enquiry`, the contact form. In `next dev`, the same handler is served by `src/app/api/enquiry/route.dev.ts`, which production builds ignore.
 
 ```bash
 npx wrangler login     # once, opens the browser
-npm run preview        # build + run locally in the Workers runtime (http://localhost:8787)
-npm run deploy         # build + deploy to <name>.<subdomain>.workers.dev
+npm run preview        # static build + run locally in the Workers runtime
+npm run deploy         # static build + deploy
 ```
+
+Pushes to `main` deploy automatically through Cloudflare Workers Builds (build command `npm run build`, deploy command `npx wrangler deploy`; other branches run `npx wrangler versions upload`).
 
 **Environment variables**
 
-- `NEXT_PUBLIC_*` values are inlined at build time. Put them in `.env.production` (local deploys) or in the build variables of a Git-connected build.
-- Server secrets are read at runtime. Set them once per Worker:
+- `NEXT_PUBLIC_*` values are inlined at build time. Put them in `.env.production` or in the build variables in the Cloudflare dashboard.
+- Contact form secrets are read by the Worker at runtime. Set them once:
 
   ```bash
   npx wrangler secret put SUPABASE_URL
@@ -58,8 +60,4 @@ npm run deploy         # build + deploy to <name>.<subdomain>.workers.dev
   npx wrangler secret put ENQUIRY_FROM_EMAIL
   ```
 
-**Git-connected builds (optional):** Cloudflare dashboard → Workers & Pages → Create → Import a repository. Build command `npx opennextjs-cloudflare build`, deploy command `npx opennextjs-cloudflare deploy`.
-
-**Custom domain:** Worker → Settings → Domains & Routes → Add custom domain. Then set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
-
-Image optimisation uses the `IMAGES` binding (Cloudflare Images).
+**Static export notes:** images are served as-is (`images.unoptimized`), so keep screenshots reasonably sized. `scripts/fix-export-segments.mjs` works around a Windows-only Next.js export bug and does nothing on Linux.
