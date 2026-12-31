@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/config/site";
@@ -96,11 +97,19 @@ export default function AboutPage() {
       <section className="section-y border-t border-line/60" aria-labelledby="founder-title">
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:items-center">
           <Reveal className="lg:col-span-5">
-            <Spotlight className="panel relative flex aspect-[4/5] flex-col justify-between overflow-hidden p-8">
-              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_60%_at_50%_10%,rgba(139,92,246,0.22),transparent)]" />
-              <LogoMark className="relative size-12" />
+            <Spotlight className="panel relative flex aspect-[4/5] flex-col justify-between overflow-hidden p-8 max-sm:aspect-[5/8] max-sm:p-6">
+              <Image
+                src="/brand/founder.jpg"
+                alt={`${site.founder.name}, founder of ${site.name}`}
+                fill
+                sizes="(min-width: 1024px) 40vw, 92vw"
+                className="object-cover object-[50%_25%]"
+              />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 via-35% to-transparent to-65%" />
+              <div aria-hidden className="absolute inset-0 bg-[radial-gradient(70%_50%_at_50%_100%,rgba(139,92,246,0.25),transparent)]" />
+              <LogoMark className="relative size-12 drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]" />
               <div className="relative">
-                <p className="font-display text-4xl tracking-tight text-text">{site.founder.name}</p>
+                <p className="font-display text-4xl tracking-tight text-text max-sm:text-[1.75rem]">{site.founder.name}</p>
                 <p className="mt-2 text-text-2">{site.founder.role}</p>
                 <p className="mt-6 font-mono text-[11px] text-muted">
                   {site.location.city} · English, Hindi, Marathi, Konkani, Kannada
