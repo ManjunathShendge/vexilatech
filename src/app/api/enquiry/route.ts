@@ -1,0 +1,128 @@
+import { createClient } from "@supabase/supabase-js";
+import { Resend } from "resend";
+import { site } from "@/config/site";
+import { services } from "@/content/services";
+import { enquirySchema, metaSchema, type Enquiry } from "@/lib/enquiry";
+
+const MIN_FILL_MS = 3000;
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+
+// Best-effort per-instance rate limit. For multi-region production traffic, back this with a shared store.
+const hits = new Map<string, number[]>();
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > MAX_PER_WINDOW;
+}
+
+const json = (status: number, body: Record<string, unknown>) => Response.json(body, { status });
+
+export async function POST(request: Request) {
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return json(400, { ok: false, error: "Invalid request." });
+  }
+
+  const meta = metaSchema.safeParse((raw as { meta?: unknown })?.meta);
+  if (!meta.success) return json(400, { ok: false, error: "Invalid request." });
+
+  // Honeypot filled or submitted implausibly fast: pretend nothing happened, store nothing.
+  if (meta.data.hp || Date.now() - meta.data.startedAt < MIN_FILL_MS) {
+    return json(400, { ok: false, error: "We couldn't accept this submission. Please try again." });
+  }
+
+  const ip =
+    request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (rateLimited(ip)) return json(429, { ok: false, error: "Too many submissions. Please wait a few minutes and try again." });
+
+  const parsed = enquirySchema.safeParse((raw as { data?: unknown })?.data);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = String(issue.path[0] ?? "form");
+      fieldErrors[key] ??= issue.message;
+    }
+    return json(422, { ok: false, error: "Please check the highlighted fields.", fieldErrors });
+  }
+  const data = parsed.data;
+  const validSlugs = new Set(services.map((s) => s.slug));
+  if (!data.services.every((s) => validSlugs.has(s))) return json(422, { ok: false, error: "Unknown service selected." });
+
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    console.error("[enquiry] Supabase is not configured; enquiry was not stored.");
+    return json(503, {
+      ok: false,
+      error: `Our enquiry form is temporarily unavailable. Please email ${site.contact.email} instead.`,
+    });
+  }
+
+  const supabase = createClient(url, key, { auth: { persistSession: false } });
+  const { error } = await supabase.from("enquiries").insert({
+    submission_id: meta.data.submissionId,
+    services: data.services,
+    description: data.description,
+    website: data.website || null,
+    stage: data.stage,
+    timeline: data.timeline,
+    budget: data.budget,
+    name: data.name,
+    email: data.email,
+    company: data.company || null,
+    phone: data.phone || null,
+    country: data.country,
+    contact_method: data.contactMethod,
+    privacy_accepted_at: new Date().toISOString(),
+    user_agent: request.headers.get("user-agent")?.slice(0, 300) ?? null,
+  });
+
+  if (error) {
+    // 23505 = unique violation on submission_id: the same attempt was already stored.
+    if (error.code === "23505") return json(200, { ok: true, duplicate: true });
+    console.error("[enquiry] insert failed", error.message);
+    return json(500, { ok: false, error: `Something went wrong saving your enquiry. Please try again or email ${site.contact.email}.` });
+  }
+
+  await notify(data).catch((e) => console.error("[enquiry] notification failed", e));
+  return json(201, { ok: true });
+}
+
+async function notify(d: Enquiry) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.ENQUIRY_NOTIFY_TO;
+  const from = process.env.ENQUIRY_FROM_EMAIL;
+  if (!apiKey || !to || !from) return;
+
+  const names = d.services.map((s) => services.find((x) => x.slug === s)?.name ?? s).join(", ");
+  const rows: [string, string][] = [
+    ["Name", d.name],
+    ["Email", d.email],
+    ["Company", d.company || "—"],
+    ["Phone", d.phone || "—"],
+    ["Country", d.country],
+    ["Preferred contact", d.contactMethod],
+    ["Services", names],
+    ["Stage", d.stage],
+    ["Timeline", d.timeline],
+    ["Budget", d.budget],
+    ["Website", d.website || "—"],
+  ];
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const html = `<h2>New enquiry</h2><table>${rows
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td>${esc(v)}</td></tr>`)
+    .join("")}</table><h3>Project</h3><p style="white-space:pre-wrap">${esc(d.description)}</p>`;
+
+  await new Resend(apiKey).emails.send({
+    from,
+    to: to.split(",").map((x) => x.trim()),
+    replyTo: d.email,
+    subject: `New enquiry: ${names} — ${d.name}`,
+    html,
+  });
+}
