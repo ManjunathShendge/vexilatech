@@ -17,7 +17,7 @@ export const site = {
   location: { city: "Bengaluru", region: "Karnataka", country: "India", countryCode: "IN" },
   availability: "Working with clients in the US, UK and Europe",
   contact: {
-    email: "shendgemanoj878@gmail.com",
+    email: "hello@vexilatech.com",
     phone: "+91 81809 50332",
     phoneHref: "tel:+918180950332",
     /** Set NEXT_PUBLIC_WHATSAPP (digits only, e.g. 918180950332) to show WhatsApp links. */
