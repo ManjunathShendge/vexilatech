@@ -45,7 +45,17 @@ npm run preview        # static build + run locally in the Workers runtime
 npm run deploy         # static build + deploy
 ```
 
-Pushes to `main` deploy automatically through Cloudflare Workers Builds (build command `npm run build`, deploy command `npx wrangler deploy`; other branches run `npx wrangler versions upload`).
+Pushes to `main` deploy automatically through Cloudflare Workers Builds (build command `npm run build`, deploy command `npx wrangler deploy && node scripts/indexnow.mjs`; other branches run `npx wrangler versions upload`).
+
+**IndexNow**
+
+After every production deploy, `scripts/indexnow.mjs` submits every URL in `out/sitemap.xml` to [IndexNow](https://www.bing.com/indexnow), which feeds Bing (and through it Copilot), Yandex, Naver, Seznam and Yep. Google ignores IndexNow. The key is proven by `public/<key>.txt`, so it is public by design. Submissions show up in Bing Webmaster Tools under IndexNow.
+
+```bash
+npm run indexnow                          # resubmit the whole sitemap (needs a prior build)
+node scripts/indexnow.mjs /insights/slug  # submit specific paths only
+INDEXNOW_SKIP=1 npm run deploy            # deploy without pinging
+```
 
 **Environment variables**
 
