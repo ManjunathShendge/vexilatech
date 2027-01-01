@@ -83,6 +83,7 @@ export function NavbarClient({ menu }: { menu: MenuData }) {
   };
 
   return (
+    <>
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[var(--ease-out)] intro-fade",
@@ -227,9 +228,11 @@ export function NavbarClient({ menu }: { menu: MenuData }) {
           </div>
         </nav>
       </div>
-
-      <MobileMenu open={mobileOpen} menu={menu} pathname={pathname} />
     </header>
+
+    {/* Outside the header: its transform would otherwise make it the containing block for this fixed overlay. */}
+    <MobileMenu open={mobileOpen} menu={menu} pathname={pathname} />
+    </>
   );
 }
 
@@ -254,7 +257,7 @@ function MobileMenu({ open, menu, pathname }: { open: boolean; menu: MenuData; p
     <div
       id="mobile-menu"
       className={cn(
-        "fixed inset-0 top-0 -z-10 overflow-y-auto bg-[#050505]/[0.97] backdrop-blur-xl transition-[opacity,visibility] duration-300 lg:hidden",
+        "fixed inset-0 z-40 overflow-y-auto bg-[#050505]/[0.97] backdrop-blur-xl transition-[opacity,visibility] duration-300 lg:hidden",
         open ? "visible opacity-100" : "invisible opacity-0",
       )}
       aria-hidden={!open}
