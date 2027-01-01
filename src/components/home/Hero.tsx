@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { BookCallLink } from "@/components/ui/BookCall";
 import { AgentWorkflow, ChatMobile, CommerceApp, CrmDashboard, RealEstate } from "@/components/previews/Interfaces";
 import { HeroParallax } from "./HeroParallax";
 import { Particles } from "./Particles";
@@ -43,6 +44,7 @@ export function Hero() {
             Explore Our Work
           </Button>
         </div>
+        <BookCallLink className="intro-rise mt-4" style={{ "--d": "900ms" } as React.CSSProperties} />
       </div>
 
       {/* Showcase: five concept interfaces settling into a shallow perspective arc. */}

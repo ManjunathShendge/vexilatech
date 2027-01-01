@@ -10,6 +10,7 @@ import { JsonLd, serviceSchema } from "@/lib/schema";
 import { pageMeta } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button, TextLink } from "@/components/ui/Button";
+import { BookCallLink } from "@/components/ui/BookCall";
 import { SectionHeading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Spotlight } from "@/components/ui/Spotlight";
@@ -68,6 +69,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             What&rsquo;s included
           </Button>
         </div>
+        <BookCallLink className="mt-3" />
       </PageHero>
 
       {/* 2–3. Problem + overview */}

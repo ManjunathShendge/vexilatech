@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/Button";
+import { bookingHref } from "@/components/ui/BookCall";
 import { CursorLight } from "./CursorLight";
 
 export function FinalCTA({
@@ -39,9 +40,15 @@ export function FinalCTA({
           <Button href={primaryHref} arrow="diagonal" size="lg">
             Start a Project
           </Button>
-          <Button href="/contact?intent=idea" variant="secondary" size="lg">
-            Discuss Your Idea
-          </Button>
+          {bookingHref ? (
+            <Button href={bookingHref} variant="secondary" size="lg" external>
+              Book a 30-min Call
+            </Button>
+          ) : (
+            <Button href="/contact?intent=idea" variant="secondary" size="lg">
+              Discuss Your Idea
+            </Button>
+          )}
         </div>
       </div>
     </section>

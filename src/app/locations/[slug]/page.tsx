@@ -9,6 +9,7 @@ import { pageMeta } from "@/lib/utils";
 import { JsonLd, serviceSchema } from "@/lib/schema";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
+import { bookingHref } from "@/components/ui/BookCall";
 import { SectionHeading } from "@/components/ui/Heading";
 import { Reveal } from "@/components/ui/Reveal";
 import { FAQAccordion } from "@/components/ui/FAQAccordion";
@@ -60,7 +61,12 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
           <Button href="/contact">
             Start a project
           </Button>
-          <Button href="/work" variant="secondary">
+          {bookingHref && (
+            <Button href={bookingHref} variant="secondary" external>
+              Book a 30-min call
+            </Button>
+          )}
+          <Button href="/work" variant={bookingHref ? "ghost" : "secondary"}>
             See our work
           </Button>
         </div>
