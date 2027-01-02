@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type IndustryItem = {
@@ -124,6 +124,9 @@ function Detail({ it }: { it: IndustryItem }) {
           </Link>
         ))}
       </div>
+      <Link href={`/industries/${it.slug}`} className="inline-flex min-h-10 items-center gap-1.5 text-sm text-lavender hover:text-text sm:col-span-2">
+        {it.name}: workflows, questions and related work <ArrowUpRight aria-hidden className="size-3.5" />
+      </Link>
     </div>
   );
 }

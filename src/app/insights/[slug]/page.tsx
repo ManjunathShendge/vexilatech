@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: PageProps<"/insights/[slug]">
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
-  const meta = pageMeta({ title: p.title, description: p.excerpt, path: `/insights/${p.slug}` });
-  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: p.date, authors: [site.founder.name] } };
+  const meta = pageMeta({ title: p.seo?.title ?? p.title, description: p.seo?.description ?? p.excerpt, path: `/insights/${p.slug}` });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: p.date, modifiedTime: p.updated ?? p.date, authors: [site.founder.name] } };
 }
 
 const slugify = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -63,7 +63,7 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
 
   return (
     <>
-      <JsonLd data={articleSchema({ title: post.title, excerpt: post.excerpt, date: post.date, href: `/insights/${post.slug}` })} />
+      <JsonLd data={articleSchema({ title: post.title, excerpt: post.excerpt, date: post.date, updated: post.updated, href: `/insights/${post.slug}` })} />
       <article>
         <header className="relative isolate overflow-hidden pb-12 pt-32 sm:pt-40">
           <div aria-hidden className="intro-fade pointer-events-none absolute inset-0 -z-10">
@@ -84,6 +84,14 @@ export default async function PostPage({ params }: PageProps<"/insights/[slug]">
                 <span className="text-lavender">{post.category}</span>
                 <span aria-hidden>·</span>
                 <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.updated && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <span>
+                      Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                    </span>
+                  </>
+                )}
                 <span aria-hidden>·</span>
                 <span>{post.readingMinutes} min read</span>
               </p>

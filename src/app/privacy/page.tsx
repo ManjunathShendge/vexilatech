@@ -11,7 +11,7 @@ export const metadata = pageMeta({
 /* Template policy — review with a qualified adviser before publication. */
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" href="/privacy" updated="31 December 2026">
+    <LegalPage title="Privacy Policy" href="/privacy" updated="2 January 2027">
       <p>
         This policy explains how {site.name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;), based in {site.location.city}, {site.location.country}, handles
         personal information collected through this website. If you have questions, email{" "}
@@ -29,10 +29,18 @@ export default function PrivacyPage() {
           and abuse.
         </li>
         <li>
+          <strong>How you found us</strong>: when you submit an enquiry, we also record the page you arrived on, the site or campaign that referred you
+          (for example a search engine or a link with campaign tags) and the page you were on before the contact form. This is kept in your
+          browser&rsquo;s local storage until then, contains no personal details, and is only sent to us with an enquiry you choose to submit.
+        </li>
+        <li>
           <strong>Correspondence</strong> — emails or messages you send us directly.
         </li>
       </ul>
-      <p>We do not use advertising trackers on this website.</p>
+      <p>
+        We do not use advertising trackers on this website. Figures you enter into our free calculators are processed in your browser and are not
+        sent to us.
+      </p>
       <h2>How we use it</h2>
       <ul>
         <li>To respond to your enquiry and discuss a potential project.</li>

@@ -3,6 +3,10 @@ import type { Post } from "./types";
 export const posts: Post[] = [
   {
     slug: "migrating-350k-rows-wordpress-to-supabase",
+    seo: {
+      title: "Migrating 350,000 Rows From WordPress to Supabase",
+      description: "How we moved a live property marketplace from WordPress/WPL to Next.js and Supabase, rebuilding relationships across roughly 350,000 database rows.",
+    },
     title: "Migrating 350,000 rows from WordPress to Supabase without losing a listing",
     excerpt:
       "How we moved Orelp's WordPress/WPL real estate database into typed Supabase Postgres, carried every agent's login across, and built a pipeline that could fail halfway without starting again.",
@@ -177,6 +181,10 @@ def migrate_listings(source, target, start_after=0):
   },
   {
     slug: "chatbot-vs-ai-agent-vs-agentic-platform",
+    seo: {
+      title: "Chatbot vs AI Agent vs Agentic Platform",
+      description: "The difference between a chatbot, an AI bot, an AI agent and an agentic platform, and how to choose the right one for a business task.",
+    },
     title: "Chatbot, AI bot, AI agent or agentic platform: which one does your business need?",
     excerpt:
       "A plain guide to the four kinds of conversational and autonomous AI software, what each is good for, where a human should stay in the loop, and what to prepare before you build one.",
@@ -335,6 +343,10 @@ def migrate_listings(source, target, start_after=0):
   },
   {
     slug: "what-is-generative-engine-optimization",
+    seo: {
+      title: "What Is Generative Engine Optimisation (GEO)?",
+      description: "What generative engine optimisation means, how it differs from SEO, and what a business can realistically do to be understood by AI search.",
+    },
     title: "What is generative engine optimisation (GEO), and how is it different from SEO?",
     excerpt:
       "A plain explanation of GEO for business owners: how AI assistants find and describe businesses, how it relates to SEO, and the practical steps that make your business easier to understand and cite.",

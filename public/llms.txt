@@ -1,0 +1,33 @@
+# Vexila Tech
+
+> Vexila Tech is a founder-led software studio in Bengaluru, India. It builds websites, web applications, custom business software (CRM, ERP, internal tools), SaaS products and AI automation (chatbots, AI bots, AI agents, agentic platforms), and offers SEO, generative engine optimisation (GEO) and social media services. It works remotely with businesses worldwide; documented client work is in India, the UAE, the UK and the US. Founder: Manjunath P Shendge. Contact: hello@vexilatech.com.
+
+This file is an experimental summary for AI assistants. The pages below are the authoritative source.
+
+## Company
+- [About](https://vexilatech.com/about): founder, approach and how projects run
+- [Our work](https://vexilatech.com/work): portfolio; each entry is labelled client work, personal product, academic project, website build or tool
+- [Contact](https://vexilatech.com/contact): project enquiry form and a 30-minute call
+
+## Services
+- [All services](https://vexilatech.com/services)
+- [Website development](https://vexilatech.com/services/website-development)
+- [Web application development](https://vexilatech.com/services/web-application-development)
+- [Custom CRM development](https://vexilatech.com/services/crm-development)
+- [SaaS development](https://vexilatech.com/services/saas-development)
+- [AI agent development](https://vexilatech.com/services/ai-agent-development)
+- [Chatbot development](https://vexilatech.com/services/chatbot-development)
+- [SEO](https://vexilatech.com/services/seo) and [GEO](https://vexilatech.com/services/geo)
+
+## Industries
+- [Industries overview](https://vexilatech.com/industries): real estate, healthcare, e-commerce, education, travel and hospitality, logistics, professional services, fitness, retail, startups and SaaS
+
+## Case studies
+- [Orelp](https://vexilatech.com/work/orelp): India and UAE property marketplace migrated from WordPress/WPL to Next.js and Supabase (about 350,000 database rows across all tables)
+- [Sanjay Kohlu Wale](https://vexilatech.com/work/sanjay-kohlu-wale): D2C oils and ghee store with pincode delivery checks, Razorpay and a React Native app
+
+## Tools
+- [Missed Lead Revenue Calculator](https://vexilatech.com/tools/missed-lead-revenue-calculator): free, runs in the browser
+
+## Insights
+- [Articles](https://vexilatech.com/insights)

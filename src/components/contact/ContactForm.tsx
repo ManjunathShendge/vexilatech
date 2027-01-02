@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AlertCircle, ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { budgets, contactMethods, enquirySchema, stages, stepFields, timelines } from "@/lib/enquiry";
+import { getAttribution, track } from "@/lib/attribution";
 import { cn } from "@/lib/utils";
 
 type ServiceOption = { slug: string; name: string; category: string };
@@ -52,6 +53,8 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
   const [hp, setHp] = useState("");
   const startedAt = useRef(0);
   const submissionId = useRef<string | null>(null);
+  /** The page on this site the visitor came from, e.g. the service page whose CTA they clicked. */
+  const fromPage = useRef("");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const reduce = useReducedMotion();
   const id = useId();
@@ -59,6 +62,12 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
   // Record when the form became interactive and preselect a service from ?service=.
   useEffect(() => {
     startedAt.current = Date.now();
+    try {
+      const ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.hostname === window.location.hostname) fromPage.current = ref.pathname.slice(0, 200);
+    } catch {
+      /* malformed referrer */
+    }
     const pre = new URLSearchParams(window.location.search).get("service");
     if (pre && services.some((s) => s.slug === pre)) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time sync from the URL after hydration
@@ -93,7 +102,11 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
     requestAnimationFrame(() => headingRef.current?.focus());
   };
 
-  const next = () => validate(step) && goTo(step + 1);
+  const next = () => {
+    if (!validate(step)) return;
+    if (step === 0) track("form_start", { form_id: "enquiry", service_id: form.services.join(",") });
+    goTo(step + 1);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -106,11 +119,16 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data: form, meta: { submissionId: submissionId.current, startedAt: startedAt.current, hp } }),
+        body: JSON.stringify({
+          data: form,
+          meta: { submissionId: submissionId.current, startedAt: startedAt.current, hp, attribution: { ...getAttribution(), from: fromPage.current } },
+        }),
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fieldErrors?: Record<string, string> };
       if (res.ok && body.ok) {
         setStatus("success");
+        track("form_submit_success", { form_id: "enquiry", service_id: form.services.join(",") });
+        track("generate_lead", { form_id: "enquiry" });
         requestAnimationFrame(() => headingRef.current?.focus());
         return;
       }

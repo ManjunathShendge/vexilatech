@@ -123,6 +123,20 @@ export type Industry = {
   problems: string[];
   solutions: string[];
   services: string[];
+  seo: { title: string; description: string };
+  /** Opening paragraph for the industry page. */
+  intro: string;
+  /** A sensible first project and the question that decides whether it is the right one. */
+  firstProject: { project: string; question: string };
+  /** A proposed workflow, step by step. Illustrative, not a client case study. */
+  workflow: { title: string; steps: string[] };
+  /** Questions we ask in discovery before recommending a build. */
+  discovery: string[];
+  /** What to measure before and after launch. */
+  measures: string[];
+  /** Portfolio slugs that are genuinely related; their classification is shown beside them. */
+  projects: string[];
+  faqs: FAQ[];
 };
 
 export type PostBlock =
@@ -137,8 +151,12 @@ export type Post = {
   slug: string;
   title: string;
   excerpt: string;
+  /** Shorter search title and description when the headline or excerpt is too long for results pages. */
+  seo?: { title: string; description: string };
   category: string;
   date: string; // ISO yyyy-mm-dd
+  /** Set only when the article's substance changed (ISO yyyy-mm-dd). Drives dateModified and sitemap lastmod. */
+  updated?: string;
   readingMinutes: number;
   /** Visual motif for the generated thumbnail. */
   motif: "migration" | "agents" | "geo";

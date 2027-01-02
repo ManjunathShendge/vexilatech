@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
 import { site } from "@/config/site";
 import { services } from "@/content/services";
-import { enquirySchema, metaSchema, type Enquiry } from "@/lib/enquiry";
+import { enquirySchema, metaSchema, type Attribution, type Enquiry } from "@/lib/enquiry";
 
 const MIN_FILL_MS = 3000;
 const WINDOW_MS = 10 * 60 * 1000;
@@ -67,7 +67,7 @@ export async function handleEnquiry(request: Request) {
 
   if (canStore) {
     const supabase = createClient(url!, key!, { auth: { persistSession: false } });
-    const { error } = await supabase.from("enquiries").insert({
+    const row = {
       submission_id: meta.data.submissionId,
       services: data.services,
       description: data.description,
@@ -83,7 +83,13 @@ export async function handleEnquiry(request: Request) {
       contact_method: data.contactMethod,
       privacy_accepted_at: new Date().toISOString(),
       user_agent: request.headers.get("user-agent")?.slice(0, 300) ?? null,
-    });
+    };
+    let { error } = await supabase.from("enquiries").insert({ ...row, attribution: meta.data.attribution ?? null });
+    // PGRST204 = unknown column: migration 0003 (attribution) hasn't been applied yet. Keep the lead, drop the source.
+    if (error?.code === "PGRST204") {
+      console.warn("[enquiry] attribution column missing; run supabase/migrations/0003_enquiries_attribution.sql");
+      ({ error } = await supabase.from("enquiries").insert(row));
+    }
 
     if (error) {
       // 23505 = unique violation on submission_id: the same attempt was already stored.
@@ -94,7 +100,7 @@ export async function handleEnquiry(request: Request) {
   }
 
   if (canNotify) {
-    const sent = await notify(data, meta.data.submissionId);
+    const sent = await notify(data, meta.data.submissionId, meta.data.attribution);
     // Stored enquiries are safe even if the email fails; email-only enquiries are not.
     if (!sent && !canStore) {
       return json(500, { ok: false, error: `Something went wrong sending your enquiry. Please try again or email ${site.contact.email}.` });
@@ -134,8 +140,12 @@ async function confirm(d: Enquiry, submissionId: string) {
   else console.log("[enquiry] confirmation sent", data?.id);
 }
 
+/** "google / organic · campaign · landed on /services/seo" */
+const touchLabel = (t?: NonNullable<Attribution["first"]>) =>
+  t ? [`${t.source} / ${t.medium}`, t.campaign, `landed on ${t.landing}`].filter(Boolean).join(" · ") : "—";
+
 /** Emails the enquiry to the team. Returns false if Resend rejected it. */
-async function notify(d: Enquiry, submissionId: string): Promise<boolean> {
+async function notify(d: Enquiry, submissionId: string, a?: Attribution): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.ENQUIRY_NOTIFY_TO;
   const from = process.env.ENQUIRY_FROM_EMAIL;
@@ -154,6 +164,9 @@ async function notify(d: Enquiry, submissionId: string): Promise<boolean> {
     ["Timeline", d.timeline],
     ["Budget", d.budget],
     ["Website", d.website || "—"],
+    ["Came from page", a?.from || "—"],
+    ["Latest source", touchLabel(a?.last)],
+    ["First source", touchLabel(a?.first)],
   ];
   const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const html = `<h2>New enquiry</h2><table>${rows

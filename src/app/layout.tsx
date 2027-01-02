@@ -3,7 +3,8 @@ import { Geist, Geist_Mono, Inter, Instrument_Serif } from "next/font/google";
 import { site } from "@/config/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { JsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
+import { Analytics } from "@/components/layout/Analytics";
+import { founderSchema, JsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import "./globals.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"], display: "swap" });
@@ -53,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         {/* Marks JS as available before first paint so scroll reveals never hide content for no-JS visitors. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <JsonLd data={[organizationSchema(), founderSchema(), websiteSchema()]} />
       </head>
       <body>
         <a
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );

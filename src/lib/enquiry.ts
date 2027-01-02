@@ -45,11 +45,32 @@ export const enquirySchema = z.object({
   privacy: z.literal(true, { error: "Please accept the privacy notice" }),
 });
 
-/** Anti-spam fields: a honeypot, the time the form was rendered, and a per-attempt id for de-duplication. */
+const touchSchema = z.object({
+  source: z.string().max(120),
+  medium: z.string().max(120),
+  campaign: z.string().max(120).optional(),
+  content: z.string().max(120).optional(),
+  term: z.string().max(120).optional(),
+  landing: z.string().max(200),
+  at: z.string().max(40),
+});
+
+/** Where the lead came from: first and latest acquisition touch, and the on-site page before /contact. */
+export const attributionSchema = z.object({
+  first: touchSchema.optional(),
+  last: touchSchema.optional(),
+  from: z.string().max(200).optional(),
+});
+
+/**
+ * Anti-spam fields: a honeypot, the time the form was rendered, and a per-attempt id for de-duplication.
+ * Attribution is best-effort: malformed values are dropped rather than rejecting the enquiry.
+ */
 export const metaSchema = z.object({
   submissionId: z.uuid(),
   startedAt: z.number().int(),
   hp: z.string().max(0).optional().default(""),
+  attribution: attributionSchema.optional().catch(undefined),
 });
 
 export const stepFields = [
@@ -60,3 +81,4 @@ export const stepFields = [
 ] as const;
 
 export type Enquiry = z.infer<typeof enquirySchema>;
+export type Attribution = z.infer<typeof attributionSchema>;

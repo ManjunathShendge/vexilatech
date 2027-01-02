@@ -20,7 +20,7 @@ import { FAQAccordion } from "@/components/ui/FAQAccordion";
 export const metadata: Metadata = {
   title: { absolute: `${site.name} — Custom Software, SaaS & AI Agent Development Company` },
   description:
-    "Founder-led software development and AI automation company in Bengaluru. Websites, web apps, CRM/ERP, SaaS products, AI agents and chatbots, plus SEO and GEO — for businesses in the US, UK and Europe.",
+    "Founder-led software studio in Bengaluru building websites, web apps, CRM and ERP, SaaS products, AI agents and SEO for businesses in India and worldwide.",
   alternates: { canonical: "/" },
 };
 

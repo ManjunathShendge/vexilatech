@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { getProject, projects } from "@/content/projects";
 import { getService } from "@/content/services";
-import { cn, pageMeta } from "@/lib/utils";
+import { clipAtWord, cn, pageMeta } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Heading";
@@ -21,7 +21,8 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) return {};
-  return pageMeta({ title: `${p.name} — ${p.tagline}`, description: p.summary.slice(0, 158), path: `/work/${p.slug}` });
+  const kind = p.classification === "Client work" ? "Case Study" : p.classification;
+  return pageMeta({ title: `${p.name}: ${p.industry} ${kind}`, description: clipAtWord(p.summary, 160), path: `/work/${p.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {

@@ -22,9 +22,17 @@ export const organizationSchema = (): Schema => ({
   url: site.url,
   logo: abs("/brand/logo.png"),
   description: site.description,
+  image: abs("/opengraph-image.png"),
   email: site.contact.email,
   telephone: site.contact.phone,
-  founder: { "@type": "Person", name: site.founder.name, url: site.founder.portfolio },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: site.contact.email,
+    telephone: site.contact.phone,
+    availableLanguage: site.founder.languages,
+  },
+  founder: { "@id": abs("/#founder") },
   address: {
     "@type": "PostalAddress",
     addressLocality: site.location.city,
@@ -33,6 +41,20 @@ export const organizationSchema = (): Schema => ({
   },
   areaServed: areaServed(),
   sameAs: site.social.map((s) => s.href),
+});
+
+/** The founder as a reusable entity: referenced by the organisation and as the author of every article. */
+export const founderSchema = (): Schema => ({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": abs("/#founder"),
+  name: site.founder.name,
+  jobTitle: site.founder.role,
+  url: abs("/about"),
+  image: abs("/brand/founder.jpg"),
+  knowsLanguage: site.founder.languages,
+  worksFor: { "@id": abs("/#organization") },
+  sameAs: [site.founder.portfolio, ...site.social.map((s) => s.href)],
 });
 
 export const websiteSchema = (): Schema => ({
@@ -55,12 +77,14 @@ export const breadcrumbSchema = (items: { name: string; href: string }[]): Schem
   })),
 });
 
-/** Target markets first, then the home market. */
+/** Markets we serve remotely, led by those with documented client work. No local offices are implied. */
 const areaServed = () => [
-  { "@type": "Country", name: "United States" },
-  { "@type": "Country", name: "United Kingdom" },
-  { "@type": "Place", name: "Europe" },
   { "@type": "Country", name: "India" },
+  { "@type": "Country", name: "United Arab Emirates" },
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "Country", name: "United States" },
+  { "@type": "Place", name: "Europe" },
+  { "@type": "Place", name: "Worldwide" },
 ];
 
 export const serviceSchema = (s: { name: string; description: string; href: string; category: string; areaServed?: string }): Schema => ({
@@ -84,15 +108,30 @@ export const faqSchema = (faqs: FAQ[]): Schema => ({
   })),
 });
 
-export const articleSchema = (p: { title: string; excerpt: string; date: string; href: string }): Schema => ({
+export const articleSchema = (p: { title: string; excerpt: string; date: string; updated?: string; href: string }): Schema => ({
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   headline: p.title,
   description: p.excerpt,
   datePublished: p.date,
-  dateModified: p.date,
+  dateModified: p.updated ?? p.date,
   url: abs(p.href),
   mainEntityOfPage: abs(p.href),
-  author: { "@type": "Person", name: site.founder.name, url: site.founder.portfolio },
+  image: abs("/opengraph-image.png"),
+  inLanguage: "en",
+  author: { "@type": "Person", "@id": abs("/#founder"), name: site.founder.name, url: abs("/about") },
   publisher: { "@id": abs("/#organization") },
+});
+
+export const webApplicationSchema = (t: { name: string; description: string; href: string }): Schema => ({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: t.name,
+  description: t.description,
+  url: abs(t.href),
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any (runs in the browser)",
+  isAccessibleForFree: true,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  provider: { "@id": abs("/#organization") },
 });

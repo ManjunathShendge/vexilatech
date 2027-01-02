@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/ui/Heading";
 import { ServicePreview } from "@/components/previews/ServicePreview";
 import { IndustryExplorer, type IndustryItem } from "./IndustryExplorer";
 
-const previewFor: Record<string, PreviewKind> = {
+export const previewFor: Record<string, PreviewKind> = {
   "real-estate": "webapp",
   healthcare: "chat",
   "e-commerce": "saas",
